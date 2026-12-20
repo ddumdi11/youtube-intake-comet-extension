@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Intake → Obsidian",
+  "version": "0.8.0",
+  "description": "Sammelt offene YouTube-Tabs, holt Markdown vom lokalen youtube-intake-service und speichert es im Obsidian-Vault.",
+  "permissions": [
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "http://localhost/*",
+    "*://*.youtube.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube Intake → Obsidian",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

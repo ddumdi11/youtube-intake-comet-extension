@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>YouTube Intake</title>
+</head>
+<body>
+  <header>
+    <h1>YouTube Intake &rarr; Obsidian</h1>
+  </header>
+
+  <section class="status-block">
+    <div class="status-row">
+      <span class="label">Service:</span>
+      <span id="service-status" class="value muted">wird geprueft &hellip;</span>
+    </div>
+    <div class="status-row">
+      <span class="label">Vault:</span>
+      <span id="vault-status" class="value muted">&mdash;</span>
+    </div>
+  </section>
+
+  <section class="config">
+    <div class="cfg-row">
+      <label for="base">Abstand/Video</label>
+      <input id="base" type="number" min="0" step="1" value="10" />
+      <span class="pm">&plusmn;</span>
+      <input id="jitter" type="number" min="0" step="1" value="4" />
+      <select id="unit">
+        <option value="s">Sek.</option>
+        <option value="min" selected>Min.</option>
+      </select>
+    </div>
+    <div class="cfg-row">
+      <label for="base-notx">Abstand (kein Transkript)</label>
+      <input id="base-notx" type="number" min="0" step="1" value="2" />
+      <span class="pm">&plusmn;</span>
+      <input id="jitter-notx" type="number" min="0" step="1" value="1" />
+    </div>
+    <div class="cfg-row">
+      <label for="lockout">Lockout n. Block</label>
+      <input id="lockout" type="number" min="0" step="1" value="3" />
+      <span class="unit">h</span>
+    </div>
+    <div class="cfg-row">
+      <label for="drip">Drip-Modus (nach Block automatisch weiter)</label>
+      <input id="drip" type="checkbox" />
+    </div>
+    <div class="cfg-row">
+      <label for="close-notx">Tabs ohne Transkript schliessen</label>
+      <input id="close-notx" type="checkbox" checked />
+    </div>
+  </section>
+
+  <section id="lock-banner" class="lock-banner hidden"></section>
+
+  <section class="actions">
+    <button id="pick-vault" class="btn btn-secondary">Vault-Ordner waehlen</button>
+    <button id="run" class="btn btn-primary" disabled>Tabs einsammeln</button>
+    <button id="stop" class="btn btn-secondary hidden">Stoppen</button>
+  </section>
+
+  <section id="summary" class="summary hidden"></section>
+
+  <section class="results-wrap">
+    <ul id="results" class="results"></ul>
+  </section>
+
+  <footer>
+    <button id="open-window" class="link-btn">Im Fenster oeffnen</button>
+    <button id="clear-lock" class="link-btn hidden">Sperre aufheben</button>
+    <button id="rediscover" class="link-btn">Service neu suchen</button>
+    <button id="forget-vault" class="link-btn">Vault vergessen</button>
+    <button id="copy-log" class="link-btn">Log kopieren</button>
+    <button id="clear-log" class="link-btn">Log loeschen</button>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

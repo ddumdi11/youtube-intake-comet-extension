@@ -1,0 +1,15 @@
+# Cowork-/Claude-Sitzungsreste (duerfen nie ins Repo)
+.claude/
+uploads/
+uploads-tmp/
+.audit-key
+audit.jsonl
+
+# Gepackte Extension / Schluessel
+*.crx
+*.pem
+*.zip
+
+# System
+Thumbs.db
+.DS_Store
